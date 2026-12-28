@@ -1,7 +1,7 @@
 /**
  * The global flags and how they parse. Each session setting gets a per-call override flag from CONFIG_META
- * (`--presence 0.9`), except the settings in OWN_FLAG, which have a flag of their own. jimkit-cli hands globals over
- * untyped (numbers as strings, a string[] as its last value), so zod parses them.
+ * (`--presence 0.9`), except the settings in OWN_FLAG, which have a flag of their own. jimkit-cli hands
+ * globals over untyped, and a number that doesn't parse as NaN, so zod checks them.
  */
 import type { GlobalOptionConfig } from "jimkit-cli";
 import { err, ok } from "neverthrow";
@@ -56,7 +56,7 @@ export const globalOptions = {
 
 const numberFlag = (flag: string) =>
   z
-    .union([z.string(), z.number()])
+    .union([z.string(), z.number(), z.nan()])
     .optional()
     .transform((v, ctx) => {
       if (v === undefined) return undefined;

@@ -32,3 +32,5 @@ catalog:
 # neverthrow 8.x lists rollup's linux-x64 native binary as an optional dependency by mistake. Nothing uses it.
 ignoredOptionalDependencies:
   - "@rollup/rollup-linux-x64-gnu"
+minimumReleaseAgeExclude:
+  - jimkit-cli@0.2.0

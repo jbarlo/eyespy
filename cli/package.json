@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@trpc/client": "catalog:",
-    "jimkit-cli": "^0.1.0",
+    "jimkit-cli": "^0.2.0",
     "neverthrow": "catalog:",
     "tsx": "catalog:",
     "eyespy-core": "workspace:*",

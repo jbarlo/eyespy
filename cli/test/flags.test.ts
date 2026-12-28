@@ -31,7 +31,7 @@ test("defaults: no session, no videos, no overrides, text output", () => {
   assert.equal(parseGlobals({})._unsafeUnwrap().json, false);
 });
 
-test("numbers arrive as strings (jimkit-cli skips global option types); overrides keyed by setting", () => {
+test("numbers arrive as numbers, or as text; overrides keyed by setting", () => {
   const g = parseGlobals({ json: true, session: "s", presence: "0.9", nmsIou: 0.3, idleMinutes: "5" })._unsafeUnwrap();
   assert.deepEqual(g, {
     json: true,
@@ -54,6 +54,7 @@ test("--fps: a frame rate above 0", () => {
 
 test("a flag that isn't a number is an error naming it", () => {
   assert.deepEqual(parseGlobals({ presence: "abc" })._unsafeUnwrapErr(), { message: "--presence needs a number" });
+  assert.deepEqual(parseGlobals({ presence: Number.NaN })._unsafeUnwrapErr(), { message: "--presence needs a number" });
   assert.deepEqual(parseGlobals({ idleMinutes: "x" })._unsafeUnwrapErr(), { message: "--idleMinutes needs a number" });
   assert.ok(parseGlobals({ session: 3 }).isErr());
 });

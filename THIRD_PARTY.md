@@ -131,7 +131,7 @@ Other platforms' optional native builds (esbuild, sharp, fsevents) get the same 
 
 Exceptions (`tools/licenses/policy.json`):
 
-- `jimkit-cli` and `jimkit-completion` 0.1.0 have no `license` field and no licence file in the published packages, so
+- `jimkit-cli` 0.2.0 and `jimkit-completion` 0.1.0 have no `license` field and no licence file in the published packages, so
   by default all rights are reserved. Their npm maintainer is `jbarlo`, the project owner. Only the CLI uses them.
 - `@img/sharp-libvips-*` (LGPL-3.0-or-later; libvips plus LGPL-3 glib, pango, librsvg, libheif and others) is an
   unmodified prebuilt shared library that sharp loads, and we don't redistribute it. If we ever ship the server as a
