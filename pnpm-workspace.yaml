@@ -33,4 +33,4 @@ catalog:
 ignoredOptionalDependencies:
   - "@rollup/rollup-linux-x64-gnu"
 minimumReleaseAgeExclude:
-  - jimkit-cli@0.2.0
+  - jimkit-cli
